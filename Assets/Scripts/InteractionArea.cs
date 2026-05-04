@@ -15,9 +15,13 @@ public class InteractionArea : MonoBehaviour
     {
         
     }
-    void OnColiisionEnter(Collision col)
+    void OnCollisionEnter(Collision col)
     {
         Debug.Log(col.gameObject.name);
-        Destroy(col.gameObject);
+        if(col.gameObject.CompareTag("Pickable"))
+        {
+          Destroy(col.gameObject);
+        }
+       
     }
 }
